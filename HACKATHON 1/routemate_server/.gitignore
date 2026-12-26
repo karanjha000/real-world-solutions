@@ -1,0 +1,9 @@
+# RouteMate Server - .gitignore
+.dart_tool/
+.packages
+pubspec.lock
+build/
+*.log
+*.tmp
+.env
+.env.local

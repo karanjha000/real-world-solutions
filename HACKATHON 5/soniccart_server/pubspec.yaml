@@ -1,0 +1,14 @@
+name: soniccart_server
+description: SonicCart backend server powered by Serverpod
+version: 1.0.0
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  serverpod: 3.3.0
+  postgres: 3.5.3
+
+dev_dependencies:
+  serverpod_cli: 3.3.0
+  test: any

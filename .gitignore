@@ -1,0 +1,104 @@
+# Flutter/Dart generated files
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/build/
+**/coverage/
+**/android/.gradle/
+**/android/local.properties
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/ephemeral/
+**/ios/Pods/
+**/macos/Pods/
+**/linux/flutter/ephemeral/
+**/windows/flutter/ephemeral/
+
+**/.pub-cache/
+**/.flutter-*/
+**/android/key.properties
+**/android/captures/
+**/android/**/outputs/
+**/GeneratedPluginRegistrant.*
+**/flutter_bootstrap.js
+**/DerivedData/
+**/local.properties.template
+# Other build/dependency output
+**/node_modules/
+**/dist/
+**/target/
+
+**/.gradle/
+**/out/
+**/bin/Debug/
+**/bin/Release/
+**/obj/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/venv/
+**/.venv/
+**/*_before_*/
+**/*_backup*/
+**/*.backup
+**/*.before_*
+**/*before*fix*/
+
+# Compiled packages and generated binaries
+*.apk
+*.aab
+*.ipa
+*.class
+*.py[cod]
+*.dSYM/
+
+# Local credentials and signing keys (keep example templates instead)
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+!*.example.key
+service-account*.json
+google-services*.json
+GoogleService-Info*.plist
+**/config/config.json
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+!.env.*.example
+
+# Temporary files, editor backups, and crash dumps
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+*.dump
+core
+core.*
+hs_err_pid*.log
+replay_pid*.log
+*.log
+*.log.*
+**/build_log*.txt
+# IDE and OS files
+.idea/
+.DS_Store
+.vscode/
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Downloaded Flutter SDKs (not project source)
+/flutter_sdk/
+/flutter_sdk_git/
+/flutter_sdk.zip
+/HACKATHON 6/flutter/

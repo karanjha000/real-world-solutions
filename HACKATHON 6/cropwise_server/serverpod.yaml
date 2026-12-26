@@ -1,0 +1,25 @@
+server:
+  port: 8080
+  host: any
+
+database:
+  host: localhost
+  port: 5432
+  name: cropwise
+  user: postgres
+  # Set via DATABASE_PASSWORD env var — do not hardcode in committed config
+  password: ${DATABASE_PASSWORD}
+
+endpoints:
+  - name: cropEndpoint
+    method: post
+    library: cropwise_endpoints
+  - name: marketEndpoint
+    method: post
+    library: cropwise_endpoints
+  - name: communityEndpoint
+    method: post
+    library: cropwise_endpoints
+  - name: advisoryEndpoint
+    method: post
+    library: cropwise_endpoints

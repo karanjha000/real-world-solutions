@@ -1,0 +1,10 @@
+export 'package:routemate_flutter/src/screens/splash_screen.dart';
+export 'package:routemate_flutter/src/screens/onboarding_screen.dart';
+export 'package:routemate_flutter/src/screens/login_screen.dart';
+export 'package:routemate_flutter/src/screens/register_screen.dart';
+export 'package:routemate_flutter/src/screens/home_screen.dart';
+export 'package:routemate_flutter/src/screens/routes_screen.dart';
+export 'package:routemate_flutter/src/screens/add_route_screen.dart';
+export 'package:routemate_flutter/src/screens/matches_screen.dart';
+export 'package:routemate_flutter/src/screens/ride_requests_screen.dart';
+export 'package:routemate_flutter/src/screens/profile_screen.dart';

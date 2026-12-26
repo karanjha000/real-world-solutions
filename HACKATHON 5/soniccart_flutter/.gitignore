@@ -1,0 +1,7 @@
+# Miscellaneous repository files
+*.swp
+*~
+.DS_Store
+.idea/
+.vscode/
+*.iml

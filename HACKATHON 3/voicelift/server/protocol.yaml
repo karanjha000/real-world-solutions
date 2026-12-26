@@ -1,0 +1,67 @@
+serverPort: 8080
+publicServerPort: 8080
+apiDefinitionsPath: ./protocol.yaml
+
+endpoints:
+  scan:
+    method: /api/scan/process-image
+    request: ScanRequest
+    response: ScanResult
+  languages:
+    method: /api/scan/languages
+    response: List<SupportedLanguage>
+  history:
+    method: /api/history/list
+    request: HistoryRequest
+    response: List<ScanResult>
+  save-scan:
+    method: /api/history/save
+    request: ScanResult
+    response: ScanResult
+  delete-scan:
+    method: /api/history/delete
+    request: DeleteScanRequest
+    response: SuccessResponse
+  clear-history:
+    method: /api/history/clear
+    request: ClearHistoryRequest
+    response: SuccessResponse
+
+types:
+  ScanRequest:
+    fields:
+      imageData: String
+      mimeType: String
+      language: String
+
+  ScanResult:
+    fields:
+      id: String
+      text: String
+      language: String
+      confidence: double
+      createdAt: String
+
+  SupportedLanguage:
+    fields:
+      code: String
+      name: String
+      nativeName: String
+
+  HistoryRequest:
+    fields:
+      userId: String?
+      limit: int?
+
+  DeleteScanRequest:
+    fields:
+      id: String
+
+  ClearHistoryRequest:
+    fields:
+      userId: String?
+
+  SuccessResponse:
+    fields:
+      success: bool
+      message: String

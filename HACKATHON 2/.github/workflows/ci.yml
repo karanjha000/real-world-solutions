@@ -1,0 +1,52 @@
+name: MediTrack AI CI/CD
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: 'stable'
+      - run: flutter pub get
+        working-directory: meditrack_flutter
+      - run: dart analyze lib/
+        working-directory: meditrack_flutter
+      - run: flutter test
+        working-directory: meditrack_flutter
+
+  backend-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.6.0'
+      - run: dart pub get
+        working-directory: meditrack_server
+      - run: dart analyze lib/
+        working-directory: meditrack_server
+
+  build-apk:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+      - run: flutter pub get
+        working-directory: meditrack_flutter
+      - run: flutter build apk --release
+        working-directory: meditrack_flutter
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meditrack-apk
+          path: meditrack_flutter/build/app/outputs/flutter-apk/app-release.apk

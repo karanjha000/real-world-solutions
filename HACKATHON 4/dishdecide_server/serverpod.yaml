@@ -1,0 +1,19 @@
+projectName: dishdecide_server
+projectVersion: 1.0.0
+
+server:
+  port: 8080
+  publicHost: ${HOST:-localhost}
+
+database:
+  host: ${DB_HOST:-localhost}
+  port: ${DB_PORT:-5432}
+  name: ${DB_NAME:-dishdecide}
+  username: ${DB_USER:-postgres}
+  password: ${DB_PASSWORD:-}
+
+logging:
+  level: info
+
+endpoints:
+  - /dishdecide

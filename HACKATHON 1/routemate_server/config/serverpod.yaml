@@ -1,0 +1,29 @@
+// RouteMate Serverpod Configuration
+// Serverpod Hackathon 2.0 - Flutter Gwalior
+
+server:
+  port: 8080
+  publicHost: localhost
+  publicPort: 8080
+  runMode: production
+
+database:
+  host: localhost
+  port: 5432
+  name: routemate
+  username: postgres
+  password: postgres
+
+auth:
+  issuer: routemate
+  accessTokenLifetime: 15 minutes
+  refreshTokenLifetime: 7 days
+  enableSignup: true
+
+cors:
+  allowedOrigins:
+    - '*'
+
+logging:
+  level: info
+  format: json

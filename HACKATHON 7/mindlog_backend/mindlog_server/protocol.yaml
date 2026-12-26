@@ -1,0 +1,7 @@
+serverpod_urls:
+  auth: auth
+  ping: ping
+  health: health
+
+authentication:
+  enabled: true

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropWise - Smart Crop Advisory</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .app-container {
+            max-width: 430px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+        }
+        .screen {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.3s;
+        }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .header {
+            background: #2E7D32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .header h1 { font-size: 24px; margin-bottom: 5px; }
+        .header p { font-size: 12px; opacity: 0.9; }
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            max-width: 430px;
+            width: 100%;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            padding: 5px 10px;
+            font-size: 11px;
+            color: #666;
+        }
+        .nav-item.active { color: #2E7D32; font-weight: bold; }
+        .nav-icon {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .content { padding-bottom: 80px; }
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .crop-card {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 4px solid #2E7D32;
+        }
+        .crop-card h3 { color: #2E7D32; margin-bottom: 8px; font-size: 16px; }
+        .crop-card p { font-size: 13px; color: #666; line-height: 1.5; }
+        .tag {
+            display: inline-block;
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+        .price-bar {
+            height: 20px;
+            background: #2E7D32;
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+        .btn {
+            background: #2E7D32;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .btn:hover { background: #1B5E20; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            color: #666;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .recommendation {
+            background: #E8F5E9;
+            border-left: 4px solid #2E7D32;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        .recommendation h4 { color: #2E7D32; margin-bottom: 5px; }
+        .score {
+            display: inline-block;
+            background: #2E7D32;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .post {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2E7D32;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .post-meta { font-size: 12px; color: #999; }
+        .post-title { font-weight: bold; margin: 5px 0; }
+        .post-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>CropWise</h1>
+            <p>Smart Crop Advisory & Market Intelligence</p>
+        </div>
+
+        <!-- Crops Screen -->
+        <div class="screen active" id="crops">
+            <div class="content">
+                <input type="text" class="search-box" placeholder="Search crops..." onkeyup="filterCrops(this.value)">
+                <div id="cropsList"></div>
+            </div>
+        </div>
+
+        <!-- Market Screen -->
+        <div class="screen" id="market">
+            <div class="content">
+                <h2 style="margin-bottom: 15px; color: #2E7D32;">Market Prices</h2>
+                <select class="input-group" id="marketCrop" onchange="updateMarketChart()">
+                    <option>Wheat</option>
+                    <option>Rice</option>
+                    <option>Soybean</option>
+                    <option>Chickpea</option>
+                    <option>Mustard</option>
+                </select>
+                <div id="marketChart"></div>
+            </div>
+        </div>
+
+        <!-- Advisory Screen -->
+        <div class="screen" id="advisory">
+            <div class="content">
+                <h2 style="margin-bottom: 15px; color: #2E7D32;">Crop Advisory</h2>
+                <div class="input-group">
+                    <label>Season</label>
+                    <select id="season">
+                        <option>Rabi</option>
+                        <option>Kharif</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Available Water (mm)</label>
+                    <input type="number" id="water" value="500">
+                </div>
+                <div class="input-group">
+                    <label>Min Temperature (°C)</label>
+                    <input type="number" id="minTemp" value="10">
+                </div>
+                <div class="input-group">
+                    <label>Max Temperature (°C)</label>
+                    <input type="number" id="maxTemp" value="25">
+                </div>
+                <button class="btn" onclick="getRecommendations()">Get Recommendations</button>
+                <div id="recommendations"></div>
+            </div>
+        </div>
+
+        <!-- Search Screen -->
+        <div class="screen" id="search">
+            <div class="content">
+                <h2 style="margin-bottom: 15px; color: #2E7D32;">Search Crops</h2>
+                <input type="text" class="search-box" placeholder="Type to search..." onkeyup="searchCrops(this.value)">
+                <div id="searchResults"></div>
+            </div>
+        </div>
+
+        <!-- Community Screen -->
+        <div class="screen" id="community">
+            <div class="content">
+                <h2 style="margin-bottom: 15px; color: #2E7D32;">Farmer Community</h2>
+                <div id="communityPosts"></div>
+            </div>
+        </div>
+
+        <!-- About Screen -->
+        <div class="screen" id="about">
+            <div class="content">
+                <h2 style="margin-bottom: 15px; color: #2E7D32;">About CropWise</h2>
+                <div class="crop-card">
+                    <h3>Version 1.0.0</h3>
+                    <p><strong>Flutter Gwalior Hackathon 6</strong></p>
+                    <p style="margin-top: 10px;">CropWise transforms agricultural data into actionable decisions for Indian farmers.</p>
+                </div>
+                <div class="crop-card">
+                    <h3>Technology Stack</h3>
+                    <p><strong>Frontend:</strong> Flutter 3.24.0 (Dart 3.5.0)</p>
+                    <p><strong>Backend:</strong> Serverpod (Dart)</p>
+                    <p><strong>Database:</strong> PostgreSQL 15</p>
+                    <p><strong>Deployment:</strong> Serverpod Cloud</p>
+                </div>
+                <div class="crop-card">
+                    <h3>Features</h3>
+                    <p>• Crop Encyclopedia - 10 crops with complete data</p>
+                    <p>• Market Intelligence - 5+ mandis tracked</p>
+                    <p>• Crop Advisory - AI-style recommendations</p>
+                    <p>• Farmer Community - Knowledge sharing</p>
+                </div>
+                <div class="crop-card">
+                    <h3>Data Sources</h3>
+                    <p>Market prices based on APMC mandi patterns</p>
+                    <p>Crop data from ICAR and agricultural research</p>
+                    <p style="margin-top: 10px; font-size: 11px; color: #999;">Note: Market prices are simulated for demonstration</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-bar">
+            <div class="nav-item active" onclick="showScreen('crops', this)">
+                <span class="nav-icon">🌾</span>
+                Crops
+            </div>
+            <div class="nav-item" onclick="showScreen('market', this)">
+                <span class="nav-icon">📊</span>
+                Market
+            </div>
+            <div class="nav-item" onclick="showScreen('advisory', this)">
+                <span class="nav-icon">💡</span>
+                Advisory
+            </div>
+            <div class="nav-item" onclick="showScreen('search', this)">
+                <span class="nav-icon">🔍</span>
+                Search
+            </div>
+            <div class="nav-item" onclick="showScreen('community', this)">
+                <span class="nav-icon">👥</span>
+                Community
+            </div>
+            <div class="nav-item" onclick="showScreen('about', this)">
+                <span class="nav-icon">ℹ️</span>
+                About
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const crops = [
+            { name: 'Wheat', category: 'Cereal', season: 'Rabi', yield: '20 quintal/acre', price: '₹2125/quintal', water: '450mm', temp: '15-25°C' },
+            { name: 'Rice', category: 'Cereal', season: 'Kharif', yield: '25 quintal/acre', price: '₹1850/quintal', water: '1200mm', temp: '20-35°C' },
+            { name: 'Soybean', category: 'Pulse', season: 'Kharif', yield: '12 quintal/acre', price: '₹4200/quintal', water: '450mm', temp: '25-35°C' },
+            { name: 'Chickpea', category: 'Pulse', season: 'Rabi', yield: '8 quintal/acre', price: '₹4800/quintal', water: '300mm', temp: '20-30°C' },
+            { name: 'Mustard', category: 'Oilseed', season: 'Rabi', yield: '10 quintal/acre', price: '₹5100/quintal', water: '350mm', temp: '15-25°C' },
+            { name: 'Cotton', category: 'Cash Crop', season: 'Kharif', yield: '15 quintal/acre', price: '₹6200/quintal', water: '700mm', temp: '25-40°C' },
+            { name: 'Maize', category: 'Cereal', season: 'Kharif', yield: '22 quintal/acre', price: '₹1850/quintal', water: '500mm', temp: '20-30°C' },
+            { name: 'Sugarcane', category: 'Cash Crop', season: 'Annual', yield: '350 quintal/acre', price: '₹3500/quintal', water: '1500mm', temp: '20-40°C' },
+            { name: 'Potato', category: 'Vegetable', season: 'Rabi', yield: '150 quintal/acre', price: '₹1200/quintal', water: '500mm', temp: '15-25°C' },
+            { name: 'Onion', category: 'Vegetable', season: 'Rabi', yield: '180 quintal/acre', price: '₹2200/quintal', water: '350mm', temp: '15-30°C' }
+        ];
+
+        const marketData = {
+            'Wheat': [
+                { mandi: 'Gwalior', price: 2125, max: 2150 },
+                { mandi: 'Indore', price: 2135, max: 2165 },
+                { mandi: 'Bhopal', price: 2120, max: 2140 }
+            ],
+            'Rice': [
+                { mandi: 'Gwalior', price: 1850, max: 1920 },
+                { mandi: 'Bhopal', price: 1820, max: 1900 }
+            ],
+            'Soybean': [
+                { mandi: 'Indore', price: 4200, max: 4300 },
+                { mandi: 'Khandwa', price: 4150, max: 4250 }
+            ],
+            'Chickpea': [
+                { mandi: 'Indore', price: 4800, max: 4900 },
+                { mandi: 'Gwalior', price: 4780, max: 4850 }
+            ],
+            'Mustard': [
+                { mandi: 'Bhopal', price: 5100, max: 5250 },
+                { mandi: 'Indore', price: 5120, max: 5200 }
+            ]
+        };
+
+        const posts = [
+            { author: 'Ramesh Kumar', village: 'Gwalior', title: 'Wheat yield tips', content: 'Increased yield by 20% with zinc sulphate at crown root initiation.', likes: 24, crop: 'Wheat' },
+            { author: 'Sunita Devi', village: 'Indore', title: 'Soybean pest management', content: 'Used neem oil spray every 15 days. Great results against aphids.', likes: 18, crop: 'Soybean' },
+            { author: 'Kavita Sharma', village: 'Gwalior', title: 'Mustard drip irrigation', content: 'Water usage down 40%, yield up 15% with drip irrigation.', likes: 42, crop: 'Mustard' },
+            { author: 'Mohan Lal', village: 'Bhopal', title: 'Best mandi for chickpea', content: 'Indore mandi gives 3-5% better rates compared to Bhopal.', likes: 31, crop: 'Chickpea' }
+        ];
+
+        function showScreen(screenId, navItem) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            navItem.classList.add('active');
+        }
+
+        function renderCrops(filter = '') {
+            const list = document.getElementById('cropsList');
+            const filtered = crops.filter(c =>
+                c.name.toLowerCase().includes(filter.toLowerCase()) ||
+                c.category.toLowerCase().includes(filter.toLowerCase())
+            );
+            list.innerHTML = filtered.map(crop => `
+                <div class="crop-card">
+                    <span class="tag">${crop.category}</span>
+                    <span class="tag">${crop.season}</span>
+                    <h3>${crop.name}</h3>
+                    <p><strong>Yield:</strong> ${crop.yield}</p>
+                    <p><strong>Price:</strong> ${crop.price}</p>
+                    <p><strong>Water:</strong> ${crop.water}</p>
+                    <p><strong>Temp:</strong> ${crop.temp}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterCrops(query) {
+            renderCrops(query);
+        }
+
+        function updateMarketChart() {
+            const crop = document.getElementById('marketCrop').value;
+            const data = marketData[crop];
+            const maxPrice = Math.max(...data.map(d => d.max));
+            document.getElementById('marketChart').innerHTML = data.map(d => `
+                <div style="margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <strong>${d.mandi} Mandi</strong>
+                        <span>₹${d.price}/quintal</span>
+                    </div>
+                    <div class="price-bar" style="width: ${(d.price / maxPrice) * 100}%; background: #2E7D32;"></div>
+                    <div style="font-size: 12px; color: #999; margin-top: 3px;">
+                        Range: ₹${d.price} - ₹${d.max}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getRecommendations() {
+            const season = document.getElementById('season').value;
+            const water = parseInt(document.getElementById('water').value);
+            const minT = parseInt(document.getElementById('minTemp').value);
+            const maxT = parseInt(document.getElementById('maxTemp').value);
+
+            const recommendations = crops
+                .filter(c => c.season === season)
+                .map(crop => {
+                    let score = 50;
+                    const waterNeeded = parseInt(crop.water);
+                    if (water >= waterNeeded * 0.8) score += 30;
+                    else if (water >= waterNeeded * 0.5) score += 15;
+
+                    const cropTempMin = parseInt(crop.temp.split('-')[0]);
+                    const cropTempMax = parseInt(crop.temp.split('-')[1]);
+                    if (minT >= cropTempMin && maxT <= cropTempMax) score += 20;
+
+                    return { ...crop, score };
+                })
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 3);
+
+            document.getElementById('recommendations').innerHTML = recommendations.map(rec => `
+                <div class="recommendation">
+                    <h4>${rec.name}</h4>
+                    <p>${rec.category} • ${rec.season}</p>
+                    <span class="score">${rec.score}% match</span>
+                </div>
+            `).join('');
+        }
+
+        function searchCrops(query) {
+            const results = document.getElementById('searchResults');
+            if (!query) { results.innerHTML = ''; return; }
+            const filtered = crops.filter(c =>
+                c.name.toLowerCase().includes(query.toLowerCase()) ||
+                c.category.toLowerCase().includes(query.toLowerCase())
+            );
+            results.innerHTML = filtered.map(crop => `
+                <div class="crop-card">
+                    <h3>${crop.name}</h3>
+                    <span class="tag">${crop.category}</span>
+                    <span class="tag">${crop.season}</span>
+                    <p><strong>Yield:</strong> ${crop.yield}</p>
+                    <p><strong>Price:</strong> ${crop.price}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderCommunity() {
+            document.getElementById('communityPosts').innerHTML = posts.map(post => `
+                <div class="post">
+                    <div class="post-header">
+                        <div class="avatar">${post.author[0]}</div>
+                        <div>
+                            <div class="post-title">${post.author}</div>
+                            <div class="post-meta">${post.village} • ${post.crop}</div>
+                        </div>
+                    </div>
+                    <h4>${post.title}</h4>
+                    <p>${post.content}</p>
+                    <div class="post-actions">
+                        <span>❤️ ${post.likes}</span>
+                        <span>💬 Reply</span>
+                        <span>↗️ Share</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        renderCrops();
+        updateMarketChart();
+        renderCommunity();
+    </script>
+</body>
+</html>

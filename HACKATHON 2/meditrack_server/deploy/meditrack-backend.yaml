@@ -1,0 +1,21 @@
+name: meditrack-backend
+description: MediTrack AI Serverpod Backend - Deployed on Serverpod Cloud
+version: 1.0.0
+
+runtime: dart
+entrypoint: bin/main.dart
+
+build:
+  - dart pub get
+  - dart run build_runner build
+
+run:
+  command: dart run bin/main.dart
+  environment:
+    - DATABASE_URL=${DATABASE_URL}
+    - AUTH_KEY=${AUTH_KEY}
+    - PORT=8080
+
+health_check:
+  path: /health
+  port: 8080

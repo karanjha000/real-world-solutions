@@ -1,0 +1,8 @@
+// RouteMate Serverpod Auth Configuration
+
+auth:
+  issuer: routemate
+  accessTokenLifetime: 15 minutes
+  refreshTokenLifetime: 7 days
+  enableSignup: true
+  requireEmailVerification: false

@@ -1,0 +1,10 @@
+name: cropwise_server
+description: CropWise Serverpod backend server.
+version: 1.0.0
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  serverpod: ^3.5.0
+  crypto: any

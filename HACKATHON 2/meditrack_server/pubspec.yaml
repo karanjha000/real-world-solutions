@@ -1,0 +1,22 @@
+name: meditrack_server
+description: MediTrack AI - Smart Medication Adherence Serverpod Backend
+version: 1.0.0
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
+dependencies:
+  serverpod:
+    hosted:
+      name: serverpod
+      version: ^3.0.0
+  postgres: ^3.0.0
+  crypto: ^3.0.0
+  intl: ^0.19.0
+
+dev_dependencies:
+  serverpod:
+    hosted:
+      name: serverpod
+      version: ^3.0.0
+  lints: ^4.0.0

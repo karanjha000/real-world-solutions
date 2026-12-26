@@ -1,0 +1,10 @@
+serverPort: 8080
+publicServerPort: 8080
+apiDefinitionsPath: ./protocol.yaml
+database:
+  host: localhost
+  port: 5432
+  name: voicelift_db
+  user: postgres
+  password: postgres
+  type: postgres

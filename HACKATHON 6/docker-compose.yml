@@ -1,0 +1,50 @@
+# ============================================================================
+# CropWise — Docker Compose Configuration
+# PostgreSQL 15 with health check, persistent volume, and environment config
+# ============================================================================
+# Usage:
+#   docker compose up -d      # Start PostgreSQL
+#   docker compose down       # Stop (keeps data)
+#   docker compose down -v    # Stop and remove data volume
+# ============================================================================
+
+services:
+  cropwise-db:
+    image: postgres:15-alpine
+    container_name: cropwise-db
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: cropwise
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-cropwise_password}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - cropwise_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cropwise"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks:
+      - cropwise-network
+    labels:
+      com.cropwise.service: "postgresql"
+      com.cropwise.project: "cropwise"
+
+volumes:
+  cropwise_db_data:
+    driver: local
+    name: cropwise_db_data
+    labels:
+      com.cropwise.service: "postgresql-volume"
+      com.cropwise.project: "cropwise"
+
+networks:
+  cropwise-network:
+    driver: bridge
+    name: cropwise-network
+    labels:
+      com.cropwise.project: "cropwise"

@@ -1,0 +1,18 @@
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# Serverpod
+mindlog_server/.dart_tool/
+mindlog_server/build/
+mindlog_server/tmp/

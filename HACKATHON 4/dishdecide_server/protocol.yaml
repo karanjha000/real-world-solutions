@@ -1,0 +1,50 @@
+projectName: dishdecide_server
+projectVersion: 1.0.0
+
+server:
+  port: 8080
+  publicHost: localhost
+
+endpoints:
+  - name: DishDecide
+    path: /dishdecide
+    methods:
+      - name: analyzeImage
+        request: AnalyzeImageRequest
+        response: AnalyzeImageResult
+      - name: getRecipesByIngredients
+        request: GetRecipesByIngredientsRequest
+        response: GetRecipesByIngredientsResult
+      - name: addIngredientToPantry
+        request: AddIngredientRequest
+        response: ApiResponse
+      - name: removeIngredientFromPantry
+        request: RemoveIngredientRequest
+        response: ApiResponse
+      - name: getPantry
+        request: UserIdRequest
+        response: PantryItemListResponse
+      - name: addToFavorites
+        request: FavoriteRequest
+        response: FavoriteResult
+      - name: removeFromFavorites
+        request: FavoriteRequest
+        response: FavoriteResult
+      - name: getFavorites
+        request: UserIdRequest
+        response: FavoriteListResponse
+      - name: saveMealPlan
+        request: MealPlanSaveRequest
+        response: ApiResponse
+      - name: getMealPlan
+        request: MealPlanGetRequest
+        response: MealPlanWeekResult
+      - name: generateGroceryList
+        request: GroceryListRequest
+        response: GroceryListResult
+      - name: getRecipeDetail
+        request: RecipeIdRequest
+        response: RecipeDetailResult
+      - name: searchRecipes
+        request: SearchRequest
+        response: SearchRecipesResult

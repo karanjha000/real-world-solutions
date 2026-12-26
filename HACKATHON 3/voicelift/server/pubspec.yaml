@@ -1,0 +1,14 @@
+name: voicelift_server
+description: VoiceLift Hackathon Server
+version: 1.0.0
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  serverpod: ^1.1.0
+  postgres: ^3.0.0
+
+dev_dependencies:
+  serverpod_cli: ^1.1.0
+  lints: ^4.0.0

@@ -1,0 +1,23 @@
+name: SonicCart
+description: SonicCart Flutter mobile app
+version: 1.0.0
+
+# Flutter configuration
+flutter:
+  sdk: flutter
+
+# Build configuration for different platforms
+platforms:
+  android:
+    sdk: "21"
+  ios:
+    sdk: "13.0"
+
+# Environment variables for different build flavors
+flavors:
+  development:
+    server_url: http://10.0.2.2:8080
+  staging:
+    server_url: https://soniccart-staging.serverpod.cloud
+  production:
+    server_url: https://soniccart.serverpod.cloud

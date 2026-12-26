@@ -1,0 +1,9 @@
+{
+  "name": "mindlog_app",
+  "short_name": "MindLog",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#6C63FF",
+  "description": "Offline-first personal journal with AI sentiment insights"
+}

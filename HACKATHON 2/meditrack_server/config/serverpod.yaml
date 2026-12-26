@@ -1,0 +1,26 @@
+server:
+  port: 8080
+  publicHost: api.meditrackai.com
+
+endpoints:
+  - path: /api/v1/auth
+    endpoint: AuthEndpoint
+  - path: /api/v1/medications
+    endpoint: MedicationsEndpoint
+  - path: /api/v1/adherence
+    endpoint: AdherenceEndpoint
+  - path: /api/v1/ai
+    endpoint: AIScanningEndpoint
+  - path: /api/v1/analytics
+    endpoint: AnalyticsEndpoint
+
+database:
+  type: postgres
+  connectionString: \${DATABASE_URL}
+
+auth:
+  enabled: true
+
+log:
+  level: info
+  format: json

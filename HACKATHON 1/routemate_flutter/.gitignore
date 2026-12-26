@@ -1,0 +1,42 @@
+# RouteMate - Smart Commute Sharing App
+# Flutter Hackathon 2.0 - Flutter Gwalior Community
+
+## Environment Variables
+.env
+.env.local
+.env.*.local
+
+## Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.aux/
+.DS_Store
+
+## Serverpod
+serverpod/tools/
+serverpod/generated/
+*.g.dart
+*.freezed.dart
+
+## Misc
+*.log
+*.tmp
+*.temp
+.cache/
+coverage/
+*.profraw
+*.gcda
+*.gcno
